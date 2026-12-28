@@ -1,38 +1,17 @@
-# DogBoss 0.9.129 归途配方与物品显示修复
+# DogBoss 0.9.130 · 多版本直升
 
-- 关闭「踏上归途」后，25 条扩展配方不再显示，也无法制作或通过传记学习。原版 140 条配方的解锁条件保持不变。重新开启后，扩展配方按原有条件显示。
-- 联机以房主的归途设置为准。客机收到房主状态前会暂时隐藏扩展配方。
-- 修复拾取、丢弃或角色体型变化后物品变小的问题。灾虫长刀和圣火灾虫长刀恢复原有大小，极乐之庇护的穿戴尺寸、盾牌和甲片的背包图标比例也已修复。
+本版更新自动升级功能。新版按已安装的六个 DLL 选择签名差分，支持 0.9.112 RC4 到 0.9.129 共 22 套已验证构建。游戏内容沿用 129 合并正式版。主客机请统一版本。
 
-## 自动更新
+## 如何更新
 
-请房主和客机一起更新。正式版 0.9.128 启用自动更新后，启动游戏并停留在主菜单。看到更新成功提示后正常退出，待安装完成再重开。请保留 CUCoreLib 和原更新器。
+- **正式 0.9.129**　保留原更新器并启用更新，在主菜单等到成功提示后正常退出。等到 BepInEx/DogBossUpdate/update.log 显示 Installed 0.9.130 再启动。第一次启动 130 时会将原版更新器升级为 V2。
+- **112 RC4 到 128，以及 129 纯尺寸测试版**　首次使用[通用直升包](https://raw.githubusercontent.com/supaDFL/dogboss-updates/main/DogBoss-Upgrade.zip)。完全退出游戏，备份存档和原六个 DLL，将 ZIP 内容直接解压到游戏根目录。确认 DogBoss-Upgrade.cmd 和 CasualtiesUnknown.exe 在同一层，双击 DogBoss-Upgrade.cmd，等到出现 completed 后启动游戏。无需安装中间版本。正式 129 也可使用此方法。
+- **已经是 130**　更新由新版程序检查。后续版本是否可直升取决于发布清单是否包含本地构建。若主动关闭过更新，原设置继续生效。
 
-在 BepInEx/DogBossUpdate/update.log 中查找 Installed 0.9.129 或 Current 0.9.129。镜像缓存可能延迟，请稍后重试。旧版按下表逐步升级。若安装过同版本的测试包，请向房主获取正式六件包并整套替换。操作前备份原六个 DLL 和存档。
+旧更新器只能从一个固定来源自动迁移。旧客户端第一次使用通用包后即可切换至新版。请保留 CUCoreLib 和自己的 mirror.txt。直升包 SHA256 为 4D9BD3A2EBB52523C795B5B60E10759FFD0B5029DBA2CC2445DA668457B47C70。
 
-## 旧版离线升级
+## 核实结果与排错
 
-[下载本仓库 ZIP](https://github.com/supaDFL/dogboss-updates/archive/refs/heads/main.zip) 并完整解压。完全退出游戏，在游戏根目录打开 PowerShell。先确认已安装本仓库 BepInEx/DogBossUpdate 里的原版更新器，按实际路径修改 $feed。仅按表格中自己版本对应的一行，按顺序逐个选择更新目录，每步都查看 update.log 确认安装成功再继续。
+查看 BepInEx/DogBossUpdate/update.log。Direct 表示已找到匹配的差分，Installed 表示已安装，Current 表示六件匹配当前版本。若显示 Unknown build，请向房主获取相同的完整六件和新版更新器。不要用单个 DLL 拼装。网络超时可重试或使用房主提供的离线直升包。开始替换前会在更新目录备份原六件。
 
-| 已安装正式版 | 依次使用的目录 |
-| --- | --- |
-| 0.9.112 RC4 | legacy → from-113 → from-114 → from-123 → from-127 → 根目录 |
-| 0.9.113 | from-113 → from-114 → from-123 → from-127 → 根目录 |
-| 0.9.114 | from-114 → from-123 → from-127 → 根目录 |
-| 0.9.118 | from-118 → from-123 → from-127 → 根目录 |
-| 0.9.123 | from-123 → from-127 → 根目录 |
-| 0.9.127 | from-127 → 根目录 |
-| 0.9.128 | 根目录 |
-| 0.9.129 | 已是本版 |
-
-以下示例适用于 0.9.128。旧版请将 $step 设为上表对应的子目录名，最后一步使用空字符串。
-
-```powershell
-$feed = 'D:\Downloads\dogboss-updates-main'
-$step = ''
-$source = if ($step) { Join-Path $feed $step } else { $feed }
-& '.\BepInEx\DogBossUpdate\DogBoss.Update.exe' --local "$source" | Out-Null
-Get-Content '.\BepInEx\DogBossUpdate\update.log' -Tail 5
-```
-
-测试版和其他构建请向房主获取匹配的完整安装包。公开仓库只提供签名差分和原更新器。
+仓库根目录的 latest.txt 和 BepInEx 内原程序为 V1 兼容入口。新版清单为 v2.txt，首次迁移请下载上面的通用直升包，勿将整个仓库覆盖到游戏目录。
