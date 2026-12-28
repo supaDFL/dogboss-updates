@@ -1,22 +1,40 @@
-# DogBoss 联机版更新
+# DogBoss 联机版 0.9.123
 
-当前版本为 0.9.114。这里仅提供签名更新程序和差分文件，更新时复用本地已有的模组资源。请让房主和客机使用同一版本。
+这是公开的签名差分更新库，升级需要本机已有匹配的 DogBoss 文件。房主与客机请使用相同版本。保留 CUCoreLib。
 
-## 自动更新
+## 从 0.9.114 自动升级
 
-已装 0.9.113 或更高版本完整包的玩家启动游戏后会自动检查。直连 GitHub 失败会尝试备用镜像。更新器验证签名、原文件和更新结果。看到「DoG更新成功,退出来应用最新版」后，正常存档并完全退出游戏，等更新完成再打开。
+安装了原版更新器且启用自动检查的 0.9.114 玩家，启动游戏后等待主菜单提示「DoG更新成功,退出来应用最新版」。正常保存并彻底退出游戏，更新完成后重新打开。更新器先访问 GitHub，直连失败时尝试镜像。缓存可能导致暂时仍显示旧版本。
 
-- 在 BepInEx/config/dev.user.dogboss.cfg 的 [updates] 下设置 Enabled = false 可关闭自动检查。
-- 可编辑 BepInEx/DogBossUpdate/mirror.txt，填入 HTTPS 代理前缀，后面直接拼接完整 GitHub Raw 地址。默认使用 https://gh-proxy.com/ ，镜像无需账号或令牌。
-- 更新记录和备份保存在 BepInEx/DogBossUpdate 下。更新不会改动存档。
-- 断网或校验失败时保留当前版本，详情见 update.log。请勿混用不同版本的 DLL。
+查看 BepInEx/DogBossUpdate/update.log 中的 Installed 0.9.123 或 Current 0.9.123。备份位于同目录的 backup 子目录。更新器核对发布签名和六个文件的输入、输出哈希。校验失败时保留旧文件，请勿混用不同构建。可在 BepInEx/config/dev.user.dogboss.cfg 的 [updates] 下设置 Enabled = false 关闭自动检查。镜像前缀由 BepInEx/DogBossUpdate/mirror.txt 指定。
 
-## 从 0.9.112 RC4 更新
+## 其他旧版与离线更新
 
-需要主 DLL SHA-256 为 446D8421520D5FFF43263215C1B4AE960E98AEF8B85B59E2364DEF1D88660D0F 且六件完整匹配的版本。完全退出游戏，下载并解压本仓库，将 BepInEx 文件夹合并到游戏根目录。先用更新器的 `--local` 选项指定本仓库的 legacy 目录，更新到 0.9.113。再正常运行一次更新器。查看 BepInEx/DogBossUpdate/update.log，确认日志显示 Installed 0.9.114。已安装完整包无需执行这些命令。
+旧版更新器的默认清单只能对应一种起始版本。先完全退出游戏并备份存档和原六个 DLL。下载本仓库的 ZIP 并完整解压，确保游戏根目录里已安装本仓库 BepInEx 目录下的原更新器。打开游戏根目录的 PowerShell，设置 $feed 为解压后含 latest.txt 的目录。按下表选择步骤，逐次查看 update.log 确认成功再继续。
 
-## 本次改动
+| 当前版本 | 需要按顺序使用的目录 |
+| --- | --- |
+| 0.9.112 RC4 | legacy → from-113 → 根目录 |
+| 0.9.113 | from-113 → 根目录 |
+| 0.9.114 | 根目录，也可直接自动更新 |
+| 0.9.118 | from-118 |
+| 0.9.123 | 已是最新版 |
 
-- 在第三层按各玩家当前位置补登记附近未同步的地面物件，沿用 Together 的归属和可见性规则。
-- 对灾虫尸体补发位置和剥取状态，恢复失效的显示对象，隔离冲突的神吞特效和情绪图标。
-- 房主在甲片、颚、传记入包后立即回写持有状态。继续保留 0.9.113 的 25 条联机配方修复。
+仅运行适用于当前版本的行。将第一行的示例路径改为实际路径。
+
+```powershell
+$feed = 'D:\Downloads\dogboss-updates-main'
+& '.\BepInEx\DogBossUpdate\DogBoss.Update.exe' --local "$feed\legacy" | Out-Null
+& '.\BepInEx\DogBossUpdate\DogBoss.Update.exe' --local "$feed\from-113" | Out-Null
+& '.\BepInEx\DogBossUpdate\DogBoss.Update.exe' --local "$feed" | Out-Null
+& '.\BepInEx\DogBossUpdate\DogBoss.Update.exe' --local "$feed\from-118" | Out-Null
+```
+
+其他构建请向房主索取同版本完整包。不要把旧文件改名来套用补丁。
+
+## 这次更新
+
+- 修复配方和物品注册、入包同步、剥取与神吞掉落问题。片尾等待房主确认，重连后清理离场角色。
+- 新增可生成 31 件物品、召唤三种 Boss 的调试面板。默认 F7，检测到 CU RedTeam Console 时自动切到 F5。跨层召唤可能影响战斗、掉落或存档，建议用测试档。
+- 房主可通过「协助」把这两项功能临时授予一名本层玩家，也可随时撤销。普通客机默认只能浏览。已生成的物品和 Boss 不会随撤销消失。协助不提供房主身份或任意命令执行权限。
+- 已做本机双端和升级测试，未覆盖六人全插件长局。
