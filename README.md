@@ -1,17 +1,17 @@
-# DogBoss 0.9.130 · 多版本直升
+# 神吞 DogBoss 0.9.133 · Coop2
 
-本版更新自动升级功能。新版按已安装的六个 DLL 选择签名差分，支持 0.9.112 RC4 到 0.9.129 共 22 套已验证构建。游戏内容沿用 129 合并正式版。主客机请统一版本。
+主菜单悬停「神吞设置」可查看版本号。修复强化背水与站立保护同步、义肢命中、天神首杀掉落和更新中断恢复。联机前请确认房主和所有客机均显示 **神吞设置 v0.9.133**。
 
 ## 如何更新
 
-- **正式 0.9.129**　保留原更新器并启用更新，在主菜单等到成功提示后正常退出。等到 BepInEx/DogBossUpdate/update.log 显示 Installed 0.9.130 再启动。第一次启动 130 时会将原版更新器升级为 V2。
-- **112 RC4 到 128，以及 129 纯尺寸测试版**　首次使用[通用直升包](https://raw.githubusercontent.com/supaDFL/dogboss-updates/main/DogBoss-Upgrade.zip)。完全退出游戏，备份存档和原六个 DLL，将 ZIP 内容直接解压到游戏根目录。确认 DogBoss-Upgrade.cmd 和 CasualtiesUnknown.exe 在同一层，双击 DogBoss-Upgrade.cmd，等到出现 completed 后启动游戏。无需安装中间版本。正式 129 也可使用此方法。
-- **已经是 130**　更新由新版程序检查。后续版本是否可直升取决于发布清单是否包含本地构建。若主动关闭过更新，原设置继续生效。
+- **正式 130**　保留更新器并启用自动更新。启动游戏，在主菜单等待更新提示，正常退出。等 BepInEx/DogBossUpdate/update.log 出现 Installed 0.9.133 后重启。只需一次更新，补丁约 2.1 MB。
+- **正式 129**　原更新器先安装 130。重启游戏后，130 自动切换至新版更新器，再按上一步退出安装 133。也可以直接使用下方的升级包。
+- **其他受支持的旧版本**　请重新下载[通用升级包](https://raw.githubusercontent.com/supaDFL/dogboss-updates/main/DogBoss-Upgrade.zip)。完全退出游戏，备份存档和原六件，将压缩包内容解压至游戏根目录，在 CasualtiesUnknown.exe 同目录双击 DogBoss-Upgrade.cmd。程序先将已知旧构建升级到 130，再从 130 升级到 133。出现 completed 后启动游戏。已装 130 会跳过第一步。
 
-旧更新器只能从一个固定来源自动迁移。旧客户端第一次使用通用包后即可切换至新版。请保留 CUCoreLib 和自己的 mirror.txt。直升包 SHA256 为 4D9BD3A2EBB52523C795B5B60E10759FFD0B5029DBA2CC2445DA668457B47C70。
+第一步支持从 112 RC4 到 129 的 22 套已登记构建。旧版通用包请重新下载，部分旧客户端无法自行切换清单。通用包 SHA256 为 D623B8C10FA0A13C6F4025FDC41441E9F5B1448CEC405F0577B30E98D8E8135B。
 
-## 核实结果与排错
+## 如何核实
 
-查看 BepInEx/DogBossUpdate/update.log。Direct 表示已找到匹配的差分，Installed 表示已安装，Current 表示六件匹配当前版本。若显示 Unknown build，请向房主获取相同的完整六件和新版更新器。不要用单个 DLL 拼装。网络超时可重试或使用房主提供的离线直升包。开始替换前会在更新目录备份原六件。
+若联机提示版本不同，请检查 update.log。Installed 表示完成安装，Current 表示六件匹配，Unknown build 表示本机六件未登记或混装，需向房主获取同一套文件。请保留 CUCoreLib 和已有的 mirror.txt。网络失败可重新运行，或向房主要离线升级包。
 
-仓库根目录的 latest.txt 和 BepInEx 内原程序为 V1 兼容入口。新版清单为 v2.txt，首次迁移请下载上面的通用直升包，勿将整个仓库覆盖到游戏目录。
+请勿将整个仓库解压进游戏。latest.txt 用于正式 129 迁移，v2-130.txt 保留旧版至 130 的签名清单，v2.txt 提供 130 到当前版本的更新。
