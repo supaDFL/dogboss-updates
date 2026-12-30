@@ -1,17 +1,22 @@
-# 神吞 DogBoss 0.9.133 · Coop2
+# 神吞 DogBoss 0.9.134 R4 · Coop2
 
-主菜单悬停「神吞设置」可查看版本号。修复强化背水与站立保护同步、义肢命中、天神首杀掉落和更新中断恢复。联机前请确认房主和所有客机均显示 **神吞设置 v0.9.133**。
+归途标准新局每人获得一台能量探测仪。进入第三、九、十层时随身携带即可收到能量提示。同步更新圣火剑气、庇护、天神联机和地层效果。正式版共七个 DLL，不含录制插件。
 
-## 如何更新
+## 一次升级
 
-- **正式 130**　保留更新器并启用自动更新。启动游戏，在主菜单等待更新提示，正常退出。等 BepInEx/DogBossUpdate/update.log 出现 Installed 0.9.133 后重启。只需一次更新，补丁约 2.1 MB。
-- **0.9.118**　保留原更新器并启用自动更新。启动游戏，在主菜单看到提示后正常退出，等 update.log 出现 Installed 0.9.130。重启后按上一步更新至 133。两次安装都需要退出游戏。
-- **129 及其他受支持的旧版本**　请重新下载[通用升级包](https://raw.githubusercontent.com/supaDFL/dogboss-updates/main/DogBoss-Upgrade.zip)。完全退出游戏，备份存档和原六件，将压缩包内容解压至游戏根目录，在 CasualtiesUnknown.exe 同目录双击 DogBoss-Upgrade.cmd。程序先将已知旧构建升级到 130，再从 130 升级到 133。出现 completed 后启动游戏。已装 130 会跳过第一步。
+1. 完全退出游戏，备份存档和旧版插件，重新下载[通用升级包](https://raw.githubusercontent.com/supaDFL/dogboss-updates/main/DogBoss-Upgrade.zip)。
+2. 解压到游戏根目录，在 CasualtiesUnknown.exe 旁双击 DogBoss-Upgrade.cmd。等到出现 update completed 再开游戏。
+3. 房主和客机都要更新。主菜单悬停「神吞设置」应显示 v0.9.134。用过 134 测试版的玩家也请运行一次通用包，以免版号相同但文件不同。
 
-第一步支持从 112 RC4 到 129 的 22 套已登记构建。旧版通用包请重新下载，部分旧客户端无法自行切换清单。通用包 SHA256 为 D623B8C10FA0A13C6F4025FDC41441E9F5B1448CEC405F0577B30E98D8E8135B。
+支持已登记的 112 RC4 至 130、正式 133、133 过渡版及 134 的四套早期测试版。保留已有的 CUCoreLib 和 mirror.txt。通用包 SHA256 为 EB21C374D074507C4B39D4A1C61D15019224413E7BE493F12B50AD2F9F9DDBB9。
 
-## 如何核实
+## 游戏内自动更新
 
-若联机提示版本不同，请检查 update.log。Installed 表示完成安装，Current 表示六件匹配，Unknown build 表示本机六件未登记或混装，需向房主获取同一套文件。请保留 CUCoreLib 和已有的 mirror.txt。网络失败可重新运行，或向房主要离线升级包。
+- **正式 133 或 130**　保留更新器并开启自动检查。主菜单出现下载提示后正常退出。等安装完成再启动，此时显示 133，属于过渡版。看到「0.9.134 七件已下载」后再正常退出一次，等安装完成后重启。
+- **118**　首次提示退出后先升 130，再按上面两轮完成。129 和其他旧构建请用通用包。
 
-请勿将整个仓库解压进游戏。旧更新器的 latest.txt 仅供 118 迁移至 130，v2-130.txt 保留旧版至 130 的签名清单，v2.txt 提供 130 到当前版本的更新。
+## 核对结果
+
+查看 BepInEx/DogBossUpdate/update.log。看到 Installed 0.9.134 表示七件已装好。再次运行新版通用包出现 Current 0.9.134 表示七件都匹配。原版 R4 自带的六件更新器发现旧版过渡清单会记录 Stale feed 0.9.133，不会回退。若显示 Unknown build，说明文件混装或尚未登记，请向房主索取同一套七件。
+
+核心 DogBoss.dll 的 SHA256 前八位为 39594A4D。若房主使用 Together Defense 分发模组，原六件 ServeOnlyMods 白名单需要追加 DogBoss.Providence.dll。请勿把整个更新仓库解压到游戏目录。
